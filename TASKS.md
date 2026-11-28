@@ -202,3 +202,4 @@
 - [ ] **TD-2 — Vision/OCR Fallback for Scanned PDFs**: Process pages flagged `needs_ocr: true` using OCR or Vision LLM during Bronze $\rightarrow$ Silver.
 - [ ] **TD-3 — Delta Snapshot Pinning & Fast Re-indexing**: Tag `rag.document_chunks.metadata_json` with the `gold/document_chunks` Delta transaction `version` and allow re-indexing `pgvector` directly from a Delta snapshot without re-parsing PDFs (e.g., when switching embedding models).
 - [ ] **TD-4 — Retrieval & Model Eval Telemetry**: Record `latency_ms`, `sql_retries`, and retrieval score stats in `rag.messages.citations_json` (with optional export to Delta Lake for DuckDB eval analytics when benchmarking Cloud vs. local Ollama models).
+- [ ] **TD-5 — Lightweight Intent Pre-Router**: Add an optional rules/intent pre-routing step (`numbers` / `passages` / `both`) before calling the LLM so `rag-engine` can skip unused tool schemas/catalog sections and lower latency on smaller local Ollama models.
