@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+/* Native modal dialog scroll containment (modern-web-guidance: dialog) */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: rgb(2 6 23 / 0.72);
+  backdrop-filter: blur(3px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Keyboard-scrollable sticky-header data tables (modern-web-guidance: responsive-table) */
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(460px, 65vh);
+}
+
+.lake-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.lake-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+}
+
+/* Native <progress> styling (modern-web-guidance: progress) */
+progress.lake-progress {
+  appearance: none;
+  border: 0 solid;
+  border-radius: 9999px;
+  overflow: clip;
+  background-color: rgb(30 41 59);
+  height: 0.5rem;
+  width: 100%;
+  container-type: inline-size;
+}
+
+progress.lake-progress::-webkit-progress-bar {
+  background: transparent;
+}
+
+progress.lake-progress::-webkit-progress-value {
+  background: rgb(99 102 241);
+  border-radius: 9999px;
+  transition: inline-size 0.25s ease;
+}
+
+progress.lake-progress::-moz-progress-bar {
+  background: rgb(99 102 241);
+  border-radius: 9999px;
+}
+
+/* Tab active indicator using border-block-end (modern-web-guidance: tabs) */
+[role="tab"] {
+  position: relative;
+}
+
+[role="tab"][aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 2px solid rgb(129 140 248);
+}
+
+/* Citation <details> accordion styling (modern-web-guidance: accordion) */
+details.citation-item > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+details.citation-item > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.citation-item > summary .citation-chevron {
+  transition: rotate 0.2s ease;
+  rotate: -90deg;
+}
+
+details.citation-item[open] > summary .citation-chevron {
+  rotate: 0deg;
+}
+
+details.citation-item::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+details.citation-item:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  details.citation-item::details-content {
+    transition: block-size 0.22s ease, content-visibility 0.22s ease allow-discrete;
+  }
+}
+
+/* Markdown formatting inside assistant chat bubbles */
+.markdown-body p + p {
+  margin-top: 0.65rem;
+}
+
+.markdown-body ul,
+.markdown-body ol {
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+  padding-left: 1.25rem;
+}
+
+.markdown-body ul {
+  list-style-type: disc;
+}
+
+.markdown-body ol {
+  list-style-type: decimal;
+}
+
+.markdown-body li + li {
+  margin-top: 0.25rem;
+}
+
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3 {
+  margin-top: 0.9rem;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+  color: rgb(241 245 249);
+}
+
+.markdown-body pre {
+  margin-top: 0.6rem;
+  margin-bottom: 0.6rem;
+  overflow-x: auto;
+  border-radius: 0.5rem;
+  border: 1px solid rgb(30 41 59);
+  background: rgb(2 6 23);
+  padding: 0.75rem;
+  font-size: 0.8rem;
+}
+
+.markdown-body code {
+  border-radius: 0.25rem;
+  background: rgb(15 23 42);
+  padding: 0.1rem 0.3rem;
+  font-size: 0.82em;
+  color: rgb(165 180 252);
+}
+
+.markdown-body pre code {
+  background: transparent;
+  padding: 0;
+  color: rgb(226 232 240);
+}
+
+.markdown-body table {
+  margin-top: 0.65rem;
+  margin-bottom: 0.65rem;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+
+.markdown-body th,
+.markdown-body td {
+  border: 1px solid rgb(51 65 85);
+  padding: 0.4rem 0.6rem;
+  text-align: left;
+}
+
+.markdown-body th {
+  background: rgb(15 23 42);
+  font-weight: 600;
+}
