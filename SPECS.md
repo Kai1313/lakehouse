@@ -324,3 +324,5 @@ When continuing in a new session, build and verify phase-by-phase following `TAS
 
 - ~~**TD-1 — Gold Business Glossary & KPI Rules**~~ *(Promoted to **Phase 9** above).*
 - **TD-2 — Vision/OCR Fallback for Scanned PDFs**: Automatic OCR/Vision LLM extraction for PDF pages flagged `needs_ocr: true`.
+- **TD-3 — Delta Snapshot Pinning & Fast Re-indexing**: Store `gold/document_chunks` Delta transaction `version` inside `rag.document_chunks.metadata_json` and support rebuilding `pgvector` indexes directly from Gold Delta snapshots without re-parsing raw PDFs (useful when switching embedding models, e.g. Gemini $\rightarrow$ Ollama).
+- **TD-4 — Retrieval & Model Eval Telemetry**: Record `latency_ms`, `sql_retries`, and retrieval similarity stats in `rag.messages.citations_json` (with optional Delta Lake export for DuckDB eval analytics across Cloud vs. local Ollama models).
